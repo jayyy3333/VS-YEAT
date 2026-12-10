@@ -25,8 +25,11 @@ class StoryMenuState extends MusicBeatState
   Paths.clearStoredMemory(); Paths.clearUnusedMemory();
   persistentUpdate = persistentDraw = true;
   PlayState.isStoryMode = true;
+  // Use the same week visibility rules as Freeplay before restoring Story Mode.
+  WeekData.reloadWeekFiles(false);
+  var cocoonVisibleInFreeplay = WeekData.weeksLoaded.exists('cocoon');
   WeekData.reloadWeekFiles(true);
-  secret = WeekData.weeksLoaded.exists('cocoon');
+  secret = cocoonVisibleInFreeplay && WeekData.weeksLoaded.exists('cocoon');
   index = Std.int(Math.min(remembered, secret ? 6 : 5));
   var bg = new FlxSprite().loadGraphic(Paths.image('yeatstory/background'));
   bg.setGraphicSize(FlxG.width,FlxG.height); bg.updateHitbox(); add(bg);

@@ -29,7 +29,7 @@ class StoryMenuState extends MusicBeatState
   WeekData.reloadWeekFiles(false);
   secret = WeekData.weeksLoaded.exists('cocoon');
   WeekData.reloadWeekFiles(true);
-  secret = secret && WeekData.weeksLoaded.exists('cocoon');
+  secret = TitleState.cocoonSessionUnlocked && WeekData.weeksLoaded.exists('cocoon');
   index = Std.int(Math.min(remembered, secret ? 6 : 5));
   var bg = new FlxSprite().loadGraphic(Paths.image('yeatstory/background'));
   bg.setGraphicSize(FlxG.width,FlxG.height); bg.updateHitbox(); add(bg);

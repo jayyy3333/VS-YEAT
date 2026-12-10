@@ -36,7 +36,7 @@ class FreeplayState extends MusicBeatState
   persistentUpdate = persistentDraw = true;
   PlayState.isStoryMode = false;
   WeekData.reloadWeekFiles(false);
-  secret = WeekData.weeksLoaded.exists('cocoon');
+  secret = TitleState.cocoonSessionUnlocked && WeekData.weeksLoaded.exists('cocoon');
   mainComplete = StoryMenuState.weekCompleted.exists('adl') && StoryMenuState.weekCompleted.get('adl');
   if(!secret) { ids.pop(); names.pop(); }
   if(mainComplete) for(id in WeekData.weeksList) {

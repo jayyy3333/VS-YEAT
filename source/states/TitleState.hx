@@ -42,6 +42,7 @@ class TitleState extends MusicBeatState
 	public static var volumeUpKeys:Array<FlxKey> = [FlxKey.NUMPADPLUS, FlxKey.PLUS];
 
 	public static var initialized:Bool = false;
+	public static var cocoonSessionUnlocked:Bool = false;
 
  public static var closedState:Bool = false;
  var logoGlow:FlxSprite;
@@ -50,23 +51,8 @@ class TitleState extends MusicBeatState
  var smoke:FlxSprite;
  var clock:Float = 0;
  var transitioning:Bool = false;
-	static var cocoonSessionReset:Bool = false;
-
- override public function create():Void
- {
-  if (!cocoonSessionReset)
-  {
-   cocoonSessionReset = true;
-   #if sys
-   var cocoonFile = 'mods/VS YEAT/weeks/cocoon.json';
-   try
-   {
-    if (sys.FileSystem.exists(cocoonFile) && !sys.FileSystem.isDirectory(cocoonFile))
-     sys.FileSystem.deleteFile(cocoonFile);
-   }
-   catch (e:Dynamic) { trace('COCOON reset failed: ' + e); }
-   #end
-  }
+	override public function create():Void
+	{
 		Paths.clearStoredMemory();
 		super.create();
 		Paths.clearUnusedMemory();

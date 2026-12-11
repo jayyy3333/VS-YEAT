@@ -20,7 +20,7 @@ class LyfeRadio {
   WeekData.reloadWeekFiles(null);
   tracks = [];
   for(id in ids) {
-   if(id != 'up-2-me' && StoryMenuState.weekCompleted.get(id) != true) continue;
+   //if(id != 'up-2-me' && StoryMenuState.weekCompleted.get(id) != true) continue;
    var week = WeekData.weeksLoaded.get(id);
    if(week == null) continue;
    for(song in week.songs) tracks.push({title:Std.string(song[0]),album:week.weekName,id:id,folder:week.folder});

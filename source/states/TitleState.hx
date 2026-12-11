@@ -1,5 +1,7 @@
 package states;
 
+import backend.LyfeRadio;
+
 import backend.WeekData;
 
 import flixel.input.keyboard.FlxKey;
@@ -53,6 +55,7 @@ class TitleState extends MusicBeatState
  var transitioning:Bool = false;
 	override public function create():Void
 	{
+		LyfeRadio.leave();
 		Paths.clearStoredMemory();
 		super.create();
 		Paths.clearUnusedMemory();

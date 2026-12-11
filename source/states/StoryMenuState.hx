@@ -1,5 +1,7 @@
 package states;
 
+import backend.LyfeRadio;
+
 import backend.WeekData;
 import backend.Song;
 import backend.StageData;
@@ -22,6 +24,7 @@ class StoryMenuState extends MusicBeatState
  var targetY:Float = 0;
  var status:FlxText;
  override function create() {
+  LyfeRadio.enter();
   Paths.clearStoredMemory(); Paths.clearUnusedMemory();
   persistentUpdate = persistentDraw = true;
   PlayState.isStoryMode = true;
@@ -120,6 +123,7 @@ class StoryMenuState extends MusicBeatState
    Song.loadFromJson(songs[0].toLowerCase()+suffix,songs[0].toLowerCase());
    PlayState.campaignScore=0; PlayState.campaignMisses=0;
   } catch(e:Dynamic) { status.text='CHART NOT FOUND'; trace(e); return; }
+  LyfeRadio.leave();
   busy=true; FlxG.sound.play(Paths.sound('confirmMenu'));
   var directory=StageData.forceNextDirectory; LoadingState.loadNextDirectory(); StageData.forceNextDirectory=directory;
   @:privateAccess if(PlayState._lastLoadedModDirectory!=Mods.currentModDirectory) Paths.freeGraphicsFromMemory();

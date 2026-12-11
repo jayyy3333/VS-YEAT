@@ -1,5 +1,7 @@
 package states;
 
+import backend.LyfeRadio;
+
 import backend.Highscore;
 import backend.StageData;
 import backend.WeekData;
@@ -268,6 +270,7 @@ class PlayState extends MusicBeatState
 	public static var nextReloadAll:Bool = false;
 	override public function create()
 	{
+		LyfeRadio.leave();
 		//trace('Playback Rate: ' + playbackRate);
 		_lastLoadedModDirectory = Mods.currentModDirectory;
 		Paths.clearStoredMemory();

@@ -1,5 +1,7 @@
 package states;
 
+import backend.LyfeRadio;
+
 import backend.WeekData;
 import backend.Song;
 import backend.Highscore;
@@ -32,6 +34,7 @@ class FreeplayState extends MusicBeatState
  var targetY:Float = 0;
  var status:FlxText;
  override function create() {
+  LyfeRadio.enter();
   Paths.clearStoredMemory(); Paths.clearUnusedMemory();
   persistentUpdate = persistentDraw = true;
   PlayState.isStoryMode = false;
@@ -151,6 +154,7 @@ class FreeplayState extends MusicBeatState
    PlayState.storyWeek=WeekData.weeksList.indexOf(ids[index]);
    PlayState.storyDifficulty=curDifficulty;
   } catch(e:Dynamic) { status.text='CHART NOT FOUND: '+songLowercase; trace(e); return; }
+  LyfeRadio.leave();
   busy=true; persistentUpdate=false;
   @:privateAccess if(PlayState._lastLoadedModDirectory!=Mods.currentModDirectory) Paths.freeGraphicsFromMemory();
   LoadingState.prepareToSong();

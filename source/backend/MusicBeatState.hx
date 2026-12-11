@@ -54,6 +54,10 @@ class MusicBeatState extends FlxState
 	override function update(elapsed:Float)
 	{
 		//everyStep();
+		if (Std.isOfType(this, states.MainMenuState) || Std.isOfType(this, states.StoryMenuState) || Std.isOfType(this, states.FreeplayState) || Std.isOfType(this, states.CreditsState) || Std.isOfType(this, options.OptionsState)) LyfeRadio.update();
+		#if MODS_ALLOWED
+		if (Std.isOfType(this, states.ModsMenuState)) LyfeRadio.update();
+		#end
 		var oldStep:Int = curStep;
 		timePassedOnState += elapsed;
 

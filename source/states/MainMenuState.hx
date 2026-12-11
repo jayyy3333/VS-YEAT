@@ -1,5 +1,7 @@
 package states;
 
+import backend.LyfeRadio;
+
 import states.editors.MasterEditorMenu;
 import options.OptionsState;
 import flixel.util.FlxTimer;
@@ -18,6 +20,35 @@ class MainMenuState extends MusicBeatState
  var busy:Bool = false;
  var code:Array<String> = ['UP','DOWN','DOWN','LEFT','RIGHT','RIGHT'];
  var progress:Int = 0;
+ var radioPanel:FlxSprite;
+ var radioCover:FlxSprite;
+ var radioTitle:FlxText;
+ var radioAlbum:FlxText;
+ var radioButtons:Array<FlxText> = [];
+ var radioRevision:Int = -1;
+ function buildRadio() {
+  var x=FlxG.width-320; var y=FlxG.height-112;
+  radioPanel=new FlxSprite(x,y).makeGraphic(308,100,0xEE161616); add(radioPanel);
+  radioCover=new FlxSprite(x+8,y+8).makeGraphic(82,82,0xFF333333); add(radioCover);
+  radioTitle=new FlxText(x+98,y+7,202,'',17); add(radioTitle);
+  radioAlbum=new FlxText(x+98,y+31,202,'',12); radioAlbum.color=0xFF39FF00; add(radioAlbum);
+  for(i in 0...3) {
+   var b=new FlxText(x+98+i*67,y+62,64,['|<','II','>|'][i],20);
+   b.alignment=CENTER; b.color=FlxColor.WHITE; add(b); radioButtons.push(b);
+  }
+  refreshRadio();
+ }
+ function refreshRadio() {
+  radioRevision=LyfeRadio.revision;
+  var track=LyfeRadio.current();
+  radioTitle.text=LyfeRadio.active && track!=null ? track.title : 'No instrumentals';
+  radioAlbum.text=LyfeRadio.active && track!=null ? 'LYFE RADIO | '+track.album : 'LYFE RADIO | Add Inst.ogg';
+  radioButtons[1].text=LyfeRadio.paused ? '>' : 'II';
+  var graphic=track==null ? null : Paths.image('yeatstory/'+track.id);
+  if(graphic==null && track!=null) graphic=Paths.image('storymenu/'+track.id);
+  if(graphic!=null) {radioCover.loadGraphic(graphic); radioCover.setGraphicSize(82,82); radioCover.updateHitbox();}
+ }
+
  override function create() {
   super.create();
   #if MODS_ALLOWED
@@ -46,6 +77,7 @@ class MainMenuState extends MusicBeatState
   }
   curSelected = Std.int(Math.max(0,Math.min(curSelected,names.length-1)));
   FlxG.mouse.visible = true;
+  LyfeRadio.enter(); buildRadio();
  }
  function choose(name:String) {
   var i = names.indexOf(name); if(i < 0 || i == curSelected) return;
@@ -80,7 +112,15 @@ class MainMenuState extends MusicBeatState
   clock += elapsed;
   if(FlxG.sound.music != null && FlxG.sound.music.volume < 0.8) FlxG.sound.music.volume = Math.min(0.8,FlxG.sound.music.volume + elapsed*0.5);
   for(i in 0...glows.length) glows[i].alpha = i == curSelected ? (busy ? 1 : 0.38 + 0.55*(0.5+0.5*Math.sin(clock*3.5))) : 0;
+  if(radioRevision!=LyfeRadio.revision) refreshRadio();
   if(busy) return;
+  if(FlxG.mouse.justPressed && FlxG.mouse.overlaps(radioPanel)) {
+   for(i in 0...radioButtons.length) if(FlxG.mouse.overlaps(radioButtons[i])) {
+    if(i==1) LyfeRadio.toggle(); else LyfeRadio.skip(i==0?-1:1);
+    refreshRadio(); break;
+   }
+   return;
+  }
   if(controls.UI_UP_P) direction('UP');
   if(controls.UI_DOWN_P) direction('DOWN');
   if(controls.UI_LEFT_P) direction('LEFT');
